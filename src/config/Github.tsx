@@ -8,7 +8,8 @@
 export const githubConfig = {
   // username: 'ramxcodes',
   username:"Aayush-Roy",
-  apiUrl: 'https://github-contributions-api.deno.dev',
+  // apiUrl: 'https://github-contributions-api.deno.dev',
+  apiUrl: 'https://github-contributions-api.jogruber.de/v4',
 
   // Display settings
   title: 'GitHub Activity',

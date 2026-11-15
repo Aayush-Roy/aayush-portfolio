@@ -161,6 +161,24 @@ Also developed an inquiry management system within the admin dashboard to captur
     projectDetailsPageSlug: '/projects/websitoz',
     isWorking: true, // Currently in development
   },
+  {
+  title: 'Shark International Trading',
+  description:
+    'Designed and developed a modern, responsive business website with elegant UI components, smooth animations, and an engaging user experience.',
+  image: '/project/shark_trading_mockup_final.png',
+  link: 'https://sharkinternationaltrading.co/',
+  technologies: [
+    { name: 'Next.js', icon: <NextJs key="nextjs" /> },
+    { name: 'TypeScript', icon: <TypeScript key="typescript" /> },
+    { name: 'Tailwind CSS', icon: <TailwindCss key="tailwindcss" /> },
+    { name: 'Framer Motion', icon: <FramerMotion key="framer" /> },
+    { name: 'GSAP', icon: <GSAP key="gsap" /> }
+  ],
+  live: 'https://sharkinternationaltrading.co/',
+  details: true,
+  projectDetailsPageSlug: '/projects/shark-international-trading',
+  isWorking: false
+},
    {
   title: 'GrabYourCab',
   description:

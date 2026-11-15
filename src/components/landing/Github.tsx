@@ -50,73 +50,106 @@ export default function Github() {
   const [hasError, setHasError] = useState(false);
   const { theme } = useTheme();
 
+  // useEffect(() => {
+  //   async function fetchData() {
+  //     try {
+  //       setIsLoading(true);
+  //       const response = await fetch(
+  //         `${githubConfig.apiUrl}/${githubConfig.username}.json`,
+  //       );
+  //       const data: { contributions?: unknown[] } = await response.json();
+
+  //       if (data?.contributions && Array.isArray(data.contributions)) {
+  //         // Flatten the nested array structure
+  //         const flattenedContributions = data.contributions.flat();
+
+  //         // Convert contribution levels to numbers
+  //         const contributionLevelMap = {
+  //           NONE: 0,
+  //           FIRST_QUARTILE: 1,
+  //           SECOND_QUARTILE: 2,
+  //           THIRD_QUARTILE: 3,
+  //           FOURTH_QUARTILE: 4,
+  //         };
+
+  //         // Transform to the expected format
+  //         const validContributions = flattenedContributions
+  //           .filter(
+  //             (item: unknown): item is GitHubContributionResponse =>
+  //               typeof item === 'object' &&
+  //               item !== null &&
+  //               'date' in item &&
+  //               'contributionCount' in item &&
+  //               'contributionLevel' in item,
+  //           )
+  //           .map((item: GitHubContributionResponse) => ({
+  //             date: String(item.date),
+  //             count: Number(item.contributionCount || 0),
+  //             level: (contributionLevelMap[
+  //               item.contributionLevel as keyof typeof contributionLevelMap
+  //             ] || 0) as ContributionItem['level'],
+  //           }));
+
+  //         if (validContributions.length > 0) {
+  //           // Calculate total contributions
+  //           const total = validContributions.reduce(
+  //             (sum, item) => sum + item.count,
+  //             0,
+  //           );
+  //           setTotalContributions(total);
+
+  //           // Filter to show only the past year
+  //           const filteredContributions = filterLastYear(validContributions);
+  //           setContributions(filteredContributions);
+  //         } else {
+  //           setHasError(true);
+  //         }
+  //       } else {
+  //         setHasError(true);
+  //       }
+  //     } catch (err) {
+  //       console.error('Failed to fetch GitHub contributions:', err);
+  //       setHasError(true);
+  //     } finally {
+  //       setIsLoading(false);
+  //     }
+  //   }
+
+  //   fetchData();
+  // }, []);
+
   useEffect(() => {
-    async function fetchData() {
-      try {
-        setIsLoading(true);
-        const response = await fetch(
-          `${githubConfig.apiUrl}/${githubConfig.username}.json`,
+  async function fetchData() {
+    try {
+      setIsLoading(true);
+      const response = await fetch(
+        `${githubConfig.apiUrl}/${githubConfig.username}?y=last`,
+      );
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+      const data: { contributions?: ContributionItem[] } =
+        await response.json();
+
+      if (Array.isArray(data.contributions) && data.contributions.length > 0) {
+        const total = data.contributions.reduce(
+          (sum, item) => sum + item.count,
+          0,
         );
-        const data: { contributions?: unknown[] } = await response.json();
-
-        if (data?.contributions && Array.isArray(data.contributions)) {
-          // Flatten the nested array structure
-          const flattenedContributions = data.contributions.flat();
-
-          // Convert contribution levels to numbers
-          const contributionLevelMap = {
-            NONE: 0,
-            FIRST_QUARTILE: 1,
-            SECOND_QUARTILE: 2,
-            THIRD_QUARTILE: 3,
-            FOURTH_QUARTILE: 4,
-          };
-
-          // Transform to the expected format
-          const validContributions = flattenedContributions
-            .filter(
-              (item: unknown): item is GitHubContributionResponse =>
-                typeof item === 'object' &&
-                item !== null &&
-                'date' in item &&
-                'contributionCount' in item &&
-                'contributionLevel' in item,
-            )
-            .map((item: GitHubContributionResponse) => ({
-              date: String(item.date),
-              count: Number(item.contributionCount || 0),
-              level: (contributionLevelMap[
-                item.contributionLevel as keyof typeof contributionLevelMap
-              ] || 0) as ContributionItem['level'],
-            }));
-
-          if (validContributions.length > 0) {
-            // Calculate total contributions
-            const total = validContributions.reduce(
-              (sum, item) => sum + item.count,
-              0,
-            );
-            setTotalContributions(total);
-
-            // Filter to show only the past year
-            const filteredContributions = filterLastYear(validContributions);
-            setContributions(filteredContributions);
-          } else {
-            setHasError(true);
-          }
-        } else {
-          setHasError(true);
-        }
-      } catch (err) {
-        console.error('Failed to fetch GitHub contributions:', err);
+        setTotalContributions(total);
+        setContributions(data.contributions);
+      } else {
         setHasError(true);
-      } finally {
-        setIsLoading(false);
       }
+    } catch (err) {
+      console.error('Failed to fetch GitHub contributions:', err);
+      setHasError(true);
+    } finally {
+      setIsLoading(false);
     }
+  }
 
-    fetchData();
-  }, []);
+  fetchData();
+}, []);
 
   return (
     <Container className="mt-20">
