@@ -405,16 +405,14 @@ Built the website for The Laziz Tiffin Service, a small home-style tiffin busine
 
 {
   title: 'Home Care Dry Cleaners',
-  description: `Home Care Electrician Service provides reliable and affordable electrical services in Malviya Nagar, Hauz Rani, New Delhi. We offer home visit electrician services for all types of electrical repairs, installation, and maintenance. Our services include wiring and rewiring, switch and socket installation, fan installation and repair, light fitting, LED installation, MCB and circuit breaker repair, switchboard repair, inverter installation, doorbell installation, short circuit troubleshooting, electrical fault finding, power supply issues, and electrical appliance connections. We provide prompt home visits for residential electrical needs, focusing on safety, quality workmanship, and customer satisfaction.`,
-  image: '/project/home-elect.png',
+  description: `Welcome to (Home Care Dry Cleaner) Dry Cleaning, your premier destination for impeccable care of your cherished home furnishings. We specialize in elevating your living spaces by offering top-notch dry cleaning services in delhi for a range of items, including sofas, carpets, cushions, chairs, and mattresses. With a commitment to quality, convenience, and sustainability, we are your trusted partner in maintaining the elegance and hygiene of your interiors. call now +919654669186 , if u want to get your furniture looking brand new`,
+  image: '/project/home-care.png',
   link: 'https://www.homecaredrycleaner.com/',
  technologies: [
-    { name: 'NextJs', icon: <NextJs key="nextjs" /> },
-    { name: 'TypeScript', icon: <TypeScript key="typescript" /> },
-    { name: 'Tailwind CSS', icon: <TailwindCss key="tailwindcss" /> },
-    { name: 'Framer Motion', icon: <FramerMotion key="framer" /> },
-    { name: 'GSAP', icon: <GSAP key="framer" /> },
+   { name: 'PHP', icon: <PHP key="php" /> },
+    { name: 'CSS', icon: <CSS key="CSS" /> },
     { name: 'hostinger', icon: <Hostinger key="hostinger" /> },
+
   ],
   live: 'https://www.homecaredrycleaner.com/',
   details: true,
@@ -426,13 +424,17 @@ Built the website for The Laziz Tiffin Service, a small home-style tiffin busine
 
 {
   title: 'Home Care Electrician',
-  description: `Welcome to (Home Care Dry Cleaner) Dry Cleaning, your premier destination for impeccable care of your cherished home furnishings. We specialize in elevating your living spaces by offering top-notch dry cleaning services in delhi for a range of items, including sofas, carpets, cushions, chairs, and mattresses. With a commitment to quality, convenience, and sustainability, we are your trusted partner in maintaining the elegance and hygiene of your interiors. call now +919654669186 , if u want to get your furniture looking brand new`,
-  image: '/project/home-care.png',
+  description: `Home Care Electrician Service provides reliable and affordable electrical services in Malviya Nagar, Hauz Rani, New Delhi. We offer home visit electrician services for all types of electrical repairs, installation, and maintenance. Our services include wiring and rewiring, switch and socket installation, fan installation and repair, light fitting, LED installation, MCB and circuit breaker repair, switchboard repair, inverter installation, doorbell installation, short circuit troubleshooting, electrical fault finding, power supply issues, and electrical appliance connections. We provide prompt home visits for residential electrical needs, focusing on safety, quality workmanship, and customer satisfaction.`,
+  image: '/project/home_elect.png',
   link: 'https://homecareelectrician.in/',
   technologies: [
 
-    { name: 'PHP', icon: <PHP key="php" /> },
-    { name: 'CSS', icon: <CSS key="CSS" /> },
+    
+      { name: 'NextJs', icon: <NextJs key="nextjs" /> },
+    { name: 'TypeScript', icon: <TypeScript key="typescript" /> },
+    { name: 'Tailwind CSS', icon: <TailwindCss key="tailwindcss" /> },
+    { name: 'Framer Motion', icon: <FramerMotion key="framer" /> },
+    { name: 'GSAP', icon: <GSAP key="framer" /> },
     { name: 'hostinger', icon: <Hostinger key="hostinger" /> },
   ],
   live: 'https://homecareelectrician.in/',
@@ -440,6 +442,28 @@ Built the website for The Laziz Tiffin Service, a small home-style tiffin busine
   projectDetailsPageSlug: '/',
   isWorking: true,
 },
+
+
+{
+  title: 'IDMDA',
+  description: `Institute of Digital Marketing and Data Analytics With Generative AI`,
+  image: '/project/idmda.png',
+  link: 'https://idmda.in/',
+ technologies: [
+   { name: 'PHP', icon: <PHP key="php" /> },
+    { name: 'CSS', icon: <CSS key="CSS" /> },
+      { name: 'TailwindCSS', icon: <TailwindCss key="TailwindCSS" /> },
+    { name: 'hostinger', icon: <Hostinger key="hostinger" /> },
+
+  ],
+  live: 'https://www.homecaredrycleaner.com/',
+  details: true,
+  projectDetailsPageSlug: '/',
+  isWorking: true,
+},
+
+
+
 
   {
     title: 'ARN Holidays (Rajasthan)',
