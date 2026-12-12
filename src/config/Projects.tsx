@@ -382,6 +382,28 @@ Built the website for The Laziz Tiffin Service, a small home-style tiffin busine
   projectDetailsPageSlug: '/projects/laziz-tiffin-service',
   isWorking: true,
 },
+
+{
+  title: 'Olympia Relocare and Movers',
+  description: `Olympia Packers And Movers offers complete packing and moving services in Sector 103, Daulatabad, Gurugram, Haryana. We handle local house shifting, domestic relocation, office moving, car and bike transportation, loading, unloading, and unpacking. Our team uses quality packing materials like bubble wrap, corrugated boxes, and protective sheets to keep furniture, electronics, kitchen items, and fragile goods safe during transit. Whether you are moving within Gurugram, across Delhi NCR, or to another city in India, we focus on careful handling, organized planning, and on-time delivery.`,
+  image: '/project/olympia_relocare_final.png',
+  link: 'https://olympiarelocare.com/',
+  technologies: [
+    { name: 'NextJs', icon: <NextJs key="nextjs" /> },
+    { name: 'TypeScript', icon: <TypeScript key="typescript" /> },
+    { name: 'Tailwind CSS', icon: <TailwindCss key="tailwindcss" /> },
+    { name: 'Framer Motion', icon: <FramerMotion key="framer" /> },
+    { name: 'GSAP', icon: <GSAP key="framer" /> },
+    { name: 'hostinger', icon: <Hostinger key="hostinger" /> },
+  ],
+  live: 'https://olympiarelocare.com/',
+  details: true,
+  projectDetailsPageSlug: '/projects/laziz-tiffin-service',
+  isWorking: true,
+},
+
+
+
   {
     title: 'ARN Holidays (Rajasthan)',
     description:
